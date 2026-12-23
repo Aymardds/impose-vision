@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight,
   Facebook, Instagram, Linkedin, Mail, Menu, Phone, X, Star, Zap, TrendingUp, Globe,
   Eye, Clock, Award, Plus, CheckCircle2, FileText, SlidersHorizontal, ExternalLink,
   ShieldCheck, BarChart3, Users, Share2, Lock
@@ -305,38 +305,17 @@ function HeroCoverShowcase({
 
   const total = sortedIssues.length;
   const current = sortedIssues[active] || sortedIssues[0];
-  if (!current) return null;
-
-  const next = useCallback(() => {
-    setActive((prev) => (prev + 1) % total);
-  }, [total]);
-
-  const prev = useCallback(() => {
-    setActive((prev) => (prev - 1 + total) % total);
-  }, [total]);
-
-  const goTo = useCallback((i: number) => {
-    setActive(i);
-  }, []);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [prev, next]);
 
   // Auto-play interval: 5.5 seconds, paused on hover
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || total <= 1) return;
     const interval = setInterval(() => {
       setActive((prev) => (prev + 1) % total);
     }, 5500);
     return () => clearInterval(interval);
   }, [isPaused, total]);
+
+  if (!current) return null;
 
   return (
     <div
@@ -387,31 +366,6 @@ function HeroCoverShowcase({
             </span>
           </div>
         </div>
-
-        {/* Floating Chevrons Controls */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            prev();
-          }}
-          className="absolute left-1 xs:left-2 sm:left-4 lg:-left-4 xl:-left-6 top-1/2 -translate-y-1/2 z-30 size-11 sm:size-12 rounded-full bg-black/75 hover:bg-black text-white hover:text-gold border border-white/20 hover:border-gold/60 backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group/btn"
-          aria-label="Édition précédente"
-        >
-          <ChevronLeft className="size-5 sm:size-6 transition-transform group-hover/btn:-translate-x-0.5" />
-        </button>
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            next();
-          }}
-          className="absolute right-1 xs:right-2 sm:right-4 lg:-right-4 xl:-right-6 top-1/2 -translate-y-1/2 z-30 size-11 sm:size-12 rounded-full bg-black/75 hover:bg-black text-white hover:text-gold border border-white/20 hover:border-gold/60 backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group/btn"
-          aria-label="Édition suivante"
-        >
-          <ChevronRight className="size-5 sm:size-6 transition-transform group-hover/btn:translate-x-0.5" />
-        </button>
       </div>
 
       {/* Action link to read online */}
@@ -471,9 +425,9 @@ function Hero({
               Magazine 100% Digital · Imposez votre identité
             </span>
           </div>
-          <h1 className="reveal-two mt-6 max-w-2xl font-display text-5xl font-black leading-[.94] sm:text-6xl lg:text-[5.25rem] xl:text-[5.75rem]">
-            Faites rayonner votre marque auprès de{" "}
-            <em className="italic text-ember">+ 500 milles décideurs.</em>
+          <h1 className="reveal-two mt-6 max-w-2xl font-montserrat text-4xl font-black leading-[1.05] sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem]">
+            Votre marque auprès de <br />{" "}
+            <em className="italic text-ember">+ 500K décideurs.</em>
           </h1>
           <p className="reveal-three mt-6 font-display text-2xl text-foreground font-semibold italic">
 

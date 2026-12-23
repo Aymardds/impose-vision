@@ -88,3 +88,4 @@ CREATE POLICY "Admin full access prestations" ON public.prestations FOR ALL USIN
 
 DROP POLICY IF EXISTS "Admin full access objectives" ON public.objectives;
 CREATE POLICY "Admin full access objectives" ON public.objectives FOR ALL USING (true) WITH CHECK (true);
+
